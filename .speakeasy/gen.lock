@@ -5,14 +5,14 @@ management:
   docVersion: 26.3.5
   speakeasyVersion: 1.790.2
   generationVersion: 2.918.3
-  releaseVersion: 2.2.0
-  configChecksum: 3b9870a0ea9c10228cd6b08b898b849d
+  releaseVersion: 2.2.1
+  configChecksum: 5b1e340ef6ea661c9c3a627141c74201
   repoURL: https://github.com/frain-dev/convoy.js.git
   installationURL: https://github.com/frain-dev/convoy.js
 persistentEdits:
-  generation_id: 48f87a9b-1456-4d89-8a2d-f3c410490f35
-  pristine_commit_hash: afb0a7388e11292a8479cd4f108633568deeee45
-  pristine_tree_hash: 18a15694cdf5ee11572ea13dc6f411136a7e60f1
+  generation_id: be2a4133-d29e-45e6-8a85-361c70020023
+  pristine_commit_hash: c28ef12d48e4fbad726ccce45e34e82ab669de93
+  pristine_tree_hash: 0fd853bdc9098fc0b072f7f9b8a097ec8a17d3e5
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -2674,12 +2674,12 @@ trackedFiles:
     pristine_git_object: 32a872bc7dd9e6e164106750b339a8daabd33ed3
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:3510699066979b1bde224cd9b36a059a05762422
-    pristine_git_object: 393cc321eb4a67712c0c49a01bc5aa1e7fe8dce0
+    last_write_checksum: sha1:8989cac9ebaeec250390aa7ad954e47c35a98fa2
+    pristine_git_object: 15a6409aa79001bd318a7d3dd971c694584f8efb
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:a1fa8e87532de6a65a84fc03bafb96595de995fc
-    pristine_git_object: caf9332e84ff7490e1380891e934be28505d953b
+    last_write_checksum: sha1:f8682537d2678d4072c1cb926143bb3d005482f7
+    pristine_git_object: 85d25d794fba63cc00812d07b2e503fa4515bc3b
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:cd83f57bf86f572739a193e44e313c43ca8e5b53
@@ -2974,8 +2974,8 @@ trackedFiles:
     pristine_git_object: 0b2543a00780f8844dcd1fbdcbc51a91262d91bc
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:466ee3ec71e1fd67308bdc2b732287f365cb9a24
-    pristine_git_object: 4b6a1d381e36fc350708f7c0767db8a716073694
+    last_write_checksum: sha1:0f4d8c95f1929f06790bf9645e0aefa54df13e2d
+    pristine_git_object: 1bc0c6277d9dbd4dca68d9714587ddeb06faa696
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:e49f64fdecc307c8d2868f6f31b3dc7d36349c8b
