@@ -437,6 +437,10 @@ export type ModelsSubscriptionResponse = {
     | undefined;
   filterConfig?: FilterConfig | null | undefined;
   function?: string | null | undefined;
+  /**
+   * HasEventTypeFilters indicates whether the subscription list found a configured per-event-type rule.
+   */
+  hasEventTypeFilters?: boolean | undefined;
   name?: string | undefined;
   projectId?: string | undefined;
   rateLimitConfig?: RateLimitConfig | null | undefined;
@@ -1346,6 +1350,7 @@ export const ModelsSubscriptionResponse$inboundSchema: z.ZodMiniType<
       z.nullable(z.lazy(() => FilterConfig$inboundSchema)),
     ),
     function: z.optional(z.nullable(types.string())),
+    has_event_type_filters: types.optional(types.boolean()),
     name: types.optional(types.string()),
     project_id: types.optional(types.string()),
     rate_limit_config: z.optional(
@@ -1372,6 +1377,7 @@ export const ModelsSubscriptionResponse$inboundSchema: z.ZodMiniType<
       "device_metadata": "deviceMetadata",
       "endpoint_metadata": "endpointMetadata",
       "filter_config": "filterConfig",
+      "has_event_type_filters": "hasEventTypeFilters",
       "project_id": "projectId",
       "rate_limit_config": "rateLimitConfig",
       "retry_config": "retryConfig",
