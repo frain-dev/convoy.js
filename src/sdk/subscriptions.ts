@@ -41,7 +41,7 @@ export class Subscriptions extends ClientSDK {
    * List all subscriptions
    *
    * @remarks
-   * This endpoint fetches all the subscriptions
+   * List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
    */
   async getSubscriptions(
     request: operations.GetSubscriptionsRequest,
