@@ -57,8 +57,9 @@ Run `npm ci`, `npm test`, `npm run build`, and `npm run lint` before publishing.
 `npm run test:compatibility` type-checks and exercises both the class and standalone
 API, including the pre-pagination delivery-attempts options argument. CI treats
 missing scripts and failing tests as failures. Generated PRs must have a successful
-`SDK compatibility` and `SDK regeneration` check for their exact head before automated approval; a pending
-or absent check leaves the PR for human review.
+`SDK compatibility` and `SDK regeneration` check for their exact head before automated approval.
+The reviewer waits up to five minutes for both checks. A check that fails, is skipped,
+or still has no result after the wait leaves the PR for human review.
 
 The delivery-attempts class/function adapters, operation response model, and compatibility test are protected
 by `.genignore`. Do not remove these exclusions during regeneration. Review these

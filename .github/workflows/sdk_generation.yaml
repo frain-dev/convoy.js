@@ -85,6 +85,7 @@ jobs:
     # (speakeasy-sdk-regen-* or the validated feature_branch input).
     needs: generate
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Mint reviewer app token
         id: app-token
@@ -203,13 +204,32 @@ jobs:
               "Left for human review (policy: fail open to human review, never to merge).")"
           fi
 
-          # Require successful compatibility checks on this exact head before
-          # approving. Missing, pending, skipped, or failed checks deny review.
-          # These tests are hand-maintained and excluded from generated paths.
-          checks=$(GH_TOKEN="$APP_TOKEN" gh api \
-            "repos/$GH_REPO/commits/$head_sha/check-runs?filter=latest&per_page=100" \
-            --paginate --jq '.check_runs[] | select((.name == "SDK compatibility" or .name == "SDK regeneration") and .app.slug == "github-actions") | [.name, .status, .conclusion] | @tsv' | sort)
-          if [ "$checks" != "$(printf 'SDK compatibility\tcompleted\tsuccess\nSDK regeneration\tcompleted\tsuccess')" ]; then
+          # PR CI starts when generation pushes. Give both exact-head checks
+          # time to finish before deciding whether this PR needs human review.
+          expected_checks=$(printf 'SDK compatibility\tcompleted\tsuccess\nSDK regeneration\tcompleted\tsuccess')
+          checks_ready=false
+          for attempt in {1..20}; do
+            if checks=$(GH_TOKEN="$APP_TOKEN" gh api \
+              "repos/$GH_REPO/commits/$head_sha/check-runs?filter=latest&per_page=100" \
+              --paginate --jq '.check_runs[] | select((.name == "SDK compatibility" or .name == "SDK regeneration") and .app.slug == "github-actions") | [.name, .status, .conclusion] | @tsv' | sort); then
+              if [ "$checks" = "$expected_checks" ]; then
+                checks_ready=true
+                break
+              fi
+              if awk -F '\t' '$2 == "completed" && $3 != "success" {failed=1} END {exit !failed}' <<< "$checks"; then
+                break
+              fi
+            fi
+            if [ "$attempt" -lt 20 ]; then
+              sleep 15
+            fi
+          done
+          now_sha=$(GH_TOKEN="$APP_TOKEN" gh pr view "$pr" --json headRefOid --jq '.headRefOid')
+          if [ "$now_sha" != "$head_sha" ]; then
+            echo "Head moved from $head_sha to $now_sha while waiting for SDK checks."
+            exit 0
+          fi
+          if [ "$checks_ready" = "false" ]; then
             deny "SDK reviewer app: not auto-approving; SDK compatibility and regeneration checks have not both passed on commit $head_sha. Left for human review."
           fi
 
@@ -245,5 +265,5 @@ jobs:
           if [ "$enabled" = "true" ]; then
             echo "Auto-merge already enabled on PR #$pr."
           else
-            GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --auto --squash
+            GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --auto --squash --match-head-commit "$head_sha"
           fi
