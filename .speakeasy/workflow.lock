@@ -2,18 +2,17 @@ speakeasyVersion: 1.790.2
 sources:
     convoy:
         sourceNamespace: convoy
-        sourceRevisionDigest: sha256:d70653e8097908aa6b40d2f7986450175a11dbb6c01009df3f4cf87e8ec58c19
-        sourceBlobDigest: sha256:5039951a6a6b4c0c3d39c72487443730aa69415159f9b979d1e9f6cc904f8223
+        sourceRevisionDigest: sha256:fb76f706b698bc9564e73d97bfbfb9f58c204b685cbaa784d6f27dad812aa525
+        sourceBlobDigest: sha256:7f2612812c4c6a56c68293254310e2b658665f30acf818aa6b6377288ccfe0f0
         tags:
             - latest
-            - smart-js-sdk-regeneration-20261130
             - 26.3.5
 targets:
     typescript:
         source: convoy
         sourceNamespace: convoy
-        sourceRevisionDigest: sha256:d70653e8097908aa6b40d2f7986450175a11dbb6c01009df3f4cf87e8ec58c19
-        sourceBlobDigest: sha256:5039951a6a6b4c0c3d39c72487443730aa69415159f9b979d1e9f6cc904f8223
+        sourceRevisionDigest: sha256:fb76f706b698bc9564e73d97bfbfb9f58c204b685cbaa784d6f27dad812aa525
+        sourceBlobDigest: sha256:7f2612812c4c6a56c68293254310e2b658665f30acf818aa6b6377288ccfe0f0
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.790.2
