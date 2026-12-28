@@ -6,6 +6,7 @@ sources:
         sourceBlobDigest: sha256:7f2612812c4c6a56c68293254310e2b658665f30acf818aa6b6377288ccfe0f0
         tags:
             - latest
+            - smart-sdk-app-verification-20261130
             - 26.3.5
 targets:
     typescript:
